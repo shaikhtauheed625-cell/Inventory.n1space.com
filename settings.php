@@ -13,7 +13,7 @@ $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_settings') {
     try {
         $keys = [
-            'invoice_terms', 'quotation_terms', 'invoice_notes', 'quotation_notes',
+            'invoice_terms', 'quotation_terms', 'invoice_notes', 'quotation_notes', 'our_services',
             'n1_name', 'n1_tagline', 'n1_display_name', 'n1_address', 'n1_phone', 'n1_email', 'n1_website', 'n1_bank_name', 'n1_ac_name', 'n1_ac_no', 'n1_ifsc',
             'hello_name', 'hello_tagline', 'hello_display_name', 'hello_address', 'hello_phone', 'hello_email', 'hello_website', 'hello_bank_name', 'hello_ac_name', 'hello_ac_no', 'hello_ifsc'
         ];
@@ -291,6 +291,12 @@ include 'includes/header.php';
                 <div class="mb-4">
                     <label class="form-label text-muted small fw-bold uppercase">Invoice Notes</label>
                     <textarea name="invoice_notes" class="form-control" rows="2"><?php echo htmlspecialchars($settings['invoice_notes'] ?? ''); ?></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-muted small fw-bold uppercase"><i class="fas fa-concierge-bell me-1 text-warning"></i> Our Services (Printed on Invoice/Quotation)</label>
+                    <textarea name="our_services" class="form-control" rows="4" placeholder="e.g. IT Consulting&#10;Software Development&#10;Hardware Maintenance&#10;Cloud Solutions"><?php echo htmlspecialchars($settings['our_services'] ?? "IT Asset Management\nDevice Procurement & Maintenance\nSoftware Licensing & Compliance\nCloud & Network Infrastructure"); ?></textarea>
+                    <div class="form-text small">Enter each service on a new line.</div>
                 </div>
 
                 <button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>Save Settings</button>
