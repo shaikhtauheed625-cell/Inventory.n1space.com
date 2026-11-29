@@ -8,6 +8,24 @@ $vStmt = $pdo->query("SELECT v.id, p.name, v.variation_name, v.price, v.stock_qu
                       ORDER BY p.name ASC");
 $availableVariations = $vStmt->fetchAll();
 
+// Fetch unique recent customers for auto-suggestion & auto-fill
+$cStmt = $pdo->query("SELECT customer_name, customer_phone, customer_address, company 
+                      FROM sales 
+                      WHERE customer_name IS NOT NULL AND customer_name != '' 
+                      ORDER BY id DESC");
+$recentCustomers = [];
+while ($row = $cStmt->fetch()) {
+    $trimmedName = trim($row['customer_name']);
+    if (!isset($recentCustomers[$trimmedName])) {
+        $recentCustomers[$trimmedName] = [
+            'name' => $trimmedName,
+            'phone' => trim($row['customer_phone'] ?? ''),
+            'address' => trim($row['customer_address'] ?? ''),
+            'company' => trim($row['company'] ?? 'N1 Solution')
+        ];
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $pdo->beginTransaction();
@@ -108,23 +126,28 @@ include 'includes/header.php';
             <form method="POST">
                 <div class="row mb-4">
                     <div class="col-md-4">
-                        <label class="form-label text-muted small uppercase fw-bold">Customer Name</label>
-                        <input type="text" name="customer_name" class="form-control" required placeholder="Enter customer name">
+                        <label class="form-label text-muted small uppercase fw-bold">Customer / Company Name</label>
+                        <input type="text" name="customer_name" id="quote_customer_name" list="quote_customer_suggestions" class="form-control" required placeholder="Enter or select customer name" autocomplete="off">
+                        <datalist id="quote_customer_suggestions">
+                            <?php foreach ($recentCustomers as $c): ?>
+                                <option value="<?php echo htmlspecialchars($c['name']); ?>"></option>
+                            <?php endforeach; ?>
+                        </datalist>
                     </div>
                     <div class="col-md-4">
                         <label class="form-label text-muted small uppercase fw-bold">Phone Number (WhatsApp)</label>
-                        <input type="text" name="customer_phone" class="form-control" placeholder="e.g. 9876543210">
+                        <input type="text" name="customer_phone" id="quote_customer_phone" class="form-control" placeholder="e.g. 9876543210">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label text-muted small uppercase fw-bold"><i class="fas fa-building text-info me-1"></i> Quotation Company</label>
-                        <select name="company" class="form-select border-info border-opacity-50">
+                        <select name="company" id="quote_company" class="form-select border-info border-opacity-50">
                             <option value="N1 Solution">N1 Solution</option>
                             <option value="Hello IT">Hello IT</option>
                         </select>
                     </div>
                     <div class="col-md-12 mt-3">
                         <label class="form-label text-muted small uppercase fw-bold">Customer Address (Optional - will be shown on Quotation)</label>
-                        <textarea name="customer_address" class="form-control" rows="2" placeholder="e.g. PLOT NO D-7/5, SYSELEC HOUSE, Wagle Estate, Thane..."></textarea>
+                        <textarea name="customer_address" id="quote_customer_address" class="form-control" rows="2" placeholder="e.g. PLOT NO D-7/5, SYSELEC HOUSE, Wagle Estate, Thane..."></textarea>
                     </div>
                 </div>
 
@@ -321,6 +344,38 @@ function updateTotal() {
     });
     document.getElementById('grand-total').textContent = '₹' + total.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
 }
+
+// Auto-fill customer details from past invoices/quotations
+const quoteCustomerDirectory = <?php echo json_encode(array_values($recentCustomers)); ?>;
+const qCustNameInput = document.getElementById('quote_customer_name');
+const qCustPhoneInput = document.getElementById('quote_customer_phone');
+const qCustAddressInput = document.getElementById('quote_customer_address');
+const qCompanySelect = document.getElementById('quote_company');
+
+function checkQuoteCustomerAutoFill() {
+    const val = qCustNameInput.value.trim().toLowerCase();
+    if (!val) return;
+    const found = quoteCustomerDirectory.find(c => c.name.toLowerCase() === val);
+    if (found) {
+        if (found.phone && (!qCustPhoneInput.value || qCustPhoneInput.dataset.autofilled === '1')) {
+            qCustPhoneInput.value = found.phone;
+            qCustPhoneInput.dataset.autofilled = '1';
+        }
+        if (found.address && (!qCustAddressInput.value || qCustAddressInput.dataset.autofilled === '1')) {
+            qCustAddressInput.value = found.address;
+            qCustAddressInput.dataset.autofilled = '1';
+        }
+        if (found.company && qCompanySelect) {
+            qCompanySelect.value = found.company;
+        }
+    }
+}
+
+qCustNameInput.addEventListener('input', checkQuoteCustomerAutoFill);
+qCustNameInput.addEventListener('change', checkQuoteCustomerAutoFill);
+
+qCustPhoneInput.addEventListener('input', () => { qCustPhoneInput.dataset.autofilled = '0'; });
+qCustAddressInput.addEventListener('input', () => { qCustAddressInput.dataset.autofilled = '0'; });
 </script>
 
 <?php include 'includes/footer.php'; ?>

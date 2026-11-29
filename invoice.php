@@ -156,6 +156,9 @@ include 'includes/header.php';
                     <i class="fab fa-whatsapp me-2"></i> Send via WhatsApp
                 </a>
             <?php endif; ?>
+            <a href="edit_sale.php?id=<?php echo $sale['id']; ?>" class="btn btn-warning px-4 shadow-sm fw-bold">
+                <i class="fas fa-edit me-2"></i> Edit
+            </a>
             <button onclick="window.print()" class="btn btn-primary px-4 shadow-sm">
                 <i class="fas fa-print me-2"></i> Print / PDF
             </button>

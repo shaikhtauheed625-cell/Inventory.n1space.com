@@ -9,6 +9,24 @@ $vStmt = $pdo->query("SELECT v.id, p.name, v.variation_name, v.price, v.stock_qu
                       ORDER BY p.name ASC");
 $availableVariations = $vStmt->fetchAll();
 
+// Fetch unique recent customers for auto-suggestion & auto-fill
+$cStmt = $pdo->query("SELECT customer_name, customer_phone, customer_address, company 
+                      FROM sales 
+                      WHERE customer_name IS NOT NULL AND customer_name != '' 
+                      ORDER BY id DESC");
+$recentCustomers = [];
+while ($row = $cStmt->fetch()) {
+    $trimmedName = trim($row['customer_name']);
+    if (!isset($recentCustomers[$trimmedName])) {
+        $recentCustomers[$trimmedName] = [
+            'name' => $trimmedName,
+            'phone' => trim($row['customer_phone'] ?? ''),
+            'address' => trim($row['customer_address'] ?? ''),
+            'company' => trim($row['company'] ?? 'N1 Solution')
+        ];
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $pdo->beginTransaction();
@@ -126,23 +144,28 @@ include 'includes/header.php';
             <form method="POST">
                 <div class="row mb-4">
                     <div class="col-md-4">
-                        <label class="form-label text-muted small uppercase fw-bold">Customer Name</label>
-                        <input type="text" name="customer_name" class="form-control" required placeholder="Enter customer name">
+                        <label class="form-label text-muted small uppercase fw-bold">Customer / Company Name</label>
+                        <input type="text" name="customer_name" id="customer_name" list="customer_suggestions" class="form-control" required placeholder="Enter or select customer name" autocomplete="off">
+                        <datalist id="customer_suggestions">
+                            <?php foreach ($recentCustomers as $c): ?>
+                                <option value="<?php echo htmlspecialchars($c['name']); ?>"></option>
+                            <?php endforeach; ?>
+                        </datalist>
                     </div>
                     <div class="col-md-3">
                         <label class="form-label text-muted small uppercase fw-bold">Phone Number (WhatsApp)</label>
-                        <input type="text" name="customer_phone" class="form-control" placeholder="e.g. 9876543210">
+                        <input type="text" name="customer_phone" id="customer_phone" class="form-control" placeholder="e.g. 9876543210">
                     </div>
                     <div class="col-md-3">
                         <label class="form-label text-muted small uppercase fw-bold"><i class="fas fa-building text-info me-1"></i> Invoice Company</label>
-                        <select name="company" class="form-select border-info border-opacity-50">
+                        <select name="company" id="company" class="form-select border-info border-opacity-50">
                             <option value="N1 Solution">N1 Solution</option>
                             <option value="Hello IT">Hello IT</option>
                         </select>
                     </div>
                     <div class="col-md-12 mt-3">
                         <label class="form-label text-muted small uppercase fw-bold">Customer Address (Optional - will be shown on Invoice)</label>
-                        <textarea name="customer_address" class="form-control" rows="2" placeholder="e.g. PLOT NO D-7/5, SYSELEC HOUSE, Wagle Estate, Thane..."></textarea>
+                        <textarea name="customer_address" id="customer_address" class="form-control" rows="2" placeholder="e.g. PLOT NO D-7/5, SYSELEC HOUSE, Wagle Estate, Thane..."></textarea>
                     </div>
                 </div>
 
@@ -377,6 +400,39 @@ function updateTotal() {
     document.getElementById('gst-amount').textContent = '₹' + gstAmount.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
     document.getElementById('grand-total').textContent = '₹' + grandTotal.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
 }
+
+// Auto-fill customer details from past invoices when selected or typed
+const customerDirectory = <?php echo json_encode(array_values($recentCustomers)); ?>;
+const custNameInput = document.getElementById('customer_name');
+const custPhoneInput = document.getElementById('customer_phone');
+const custAddressInput = document.getElementById('customer_address');
+const companySelect = document.getElementById('company');
+
+function checkCustomerAutoFill() {
+    const val = custNameInput.value.trim().toLowerCase();
+    if (!val) return;
+    const found = customerDirectory.find(c => c.name.toLowerCase() === val);
+    if (found) {
+        if (found.phone && (!custPhoneInput.value || custPhoneInput.dataset.autofilled === '1')) {
+            custPhoneInput.value = found.phone;
+            custPhoneInput.dataset.autofilled = '1';
+        }
+        if (found.address && (!custAddressInput.value || custAddressInput.dataset.autofilled === '1')) {
+            custAddressInput.value = found.address;
+            custAddressInput.dataset.autofilled = '1';
+        }
+        if (found.company && companySelect) {
+            companySelect.value = found.company;
+        }
+    }
+}
+
+custNameInput.addEventListener('input', checkCustomerAutoFill);
+custNameInput.addEventListener('change', checkCustomerAutoFill);
+
+// If user manually edits phone or address, don't overwrite on subsequent edits
+custPhoneInput.addEventListener('input', () => { custPhoneInput.dataset.autofilled = '0'; });
+custAddressInput.addEventListener('input', () => { custAddressInput.dataset.autofilled = '0'; });
 </script>
 
 <?php include 'includes/footer.php'; ?>

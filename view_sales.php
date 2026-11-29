@@ -182,6 +182,9 @@ $totalFiltered = array_sum(array_column($sales, 'total_amount'));
                             <a href="invoice.php?id=<?php echo $sale['id']; ?>" class="btn btn-outline-info btn-sm rounded-pill px-3">
                                 <i class="fas fa-file-invoice me-1"></i> Invoice
                             </a>
+                            <a href="edit_sale.php?id=<?php echo $sale['id']; ?>" class="btn btn-outline-warning btn-sm rounded-pill px-2" title="Edit Invoice">
+                                <i class="fas fa-edit"></i>
+                            </a>
                             <?php if ($sale['payment_status'] === 'Pending'): ?>
                             <a href="mark_paid.php?id=<?php echo $sale['id']; ?>&status=Paid" class="btn btn-outline-success btn-sm rounded-pill px-2" title="Mark as Paid">
                                 <i class="fas fa-check"></i>
