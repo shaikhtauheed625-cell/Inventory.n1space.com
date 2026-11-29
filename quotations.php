@@ -117,7 +117,14 @@ $totalFiltered = array_sum(array_column($quotations, 'total_amount'));
                     $itemCount = array_sum(array_column($items, 'quantity'));
                 ?>
                 <tr>
-                    <td class="ps-4 text-muted small">#QT-<?php echo str_pad($quote['id'], 5, '0', STR_PAD_LEFT); ?></td>
+                    <td class="ps-4 text-muted small">
+                        <div>#QT-<?php echo str_pad($quote['id'], 5, '0', STR_PAD_LEFT); ?></div>
+                        <?php if (($quote['company'] ?? '') === 'Hello IT'): ?>
+                            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25" style="font-size: 0.65rem;">Hello IT</span>
+                        <?php else: ?>
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.65rem;">N1 Solution</span>
+                        <?php endif; ?>
+                    </td>
                     <td>
                         <div class="fw-bold text-light"><?php echo htmlspecialchars($quote['customer_name']); ?></div>
                         <?php if ($quote['customer_phone']): ?>

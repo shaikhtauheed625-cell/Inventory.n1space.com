@@ -11,7 +11,10 @@
                 <i class="fas fa-plus"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-dark shadow-lg border-secondary mb-2 rounded-3">
-                <li><a class="dropdown-item py-2" href="add_sale.php"><i class="fas fa-shopping-cart me-2 text-info"></i> New Sale</a></li>
+                <li><a class="dropdown-item py-2" href="add_sale.php"><i class="fas fa-file-invoice text-primary me-2"></i> New Bill / Invoice</a></li>
+                <?php if (hasPermission('can_view_quotations')): ?>
+                <li><a class="dropdown-item py-2" href="add_quotation.php"><i class="fas fa-file-contract text-info me-2"></i> New Quotation</a></li>
+                <?php endif; ?>
                 <?php if (hasPermission('can_manage_products')): ?>
                 <li><a class="dropdown-item py-2" href="add_product.php"><i class="fas fa-box me-2 text-success"></i> New Product</a></li>
                 <?php endif; ?>
@@ -22,8 +25,9 @@
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
+    <!-- Bootstrap JS (Single include in footer before closing body) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/global.js?v=<?php echo time(); ?>"></script>
     <script>
         // Add subtle rotation animation to the floating button when clicked
         const fab = document.querySelector('.dropup > .btn');

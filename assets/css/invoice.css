@@ -1,5 +1,5 @@
 /* Modern Invoice Styles */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 :root {
     --inv-dark: #1a2238; /* Dark blue from the image */
@@ -13,11 +13,18 @@
 /* Base resets for the invoice context */
 .invoice-page-body {
     background-color: #e2e8f0 !important;
+    padding: 1.5rem 1rem 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 /* A4 Container */
 .invoice-a4-container {
     width: 210mm;
+    max-width: 100%;
     min-height: 297mm;
     background: var(--inv-light);
     margin: 0 auto;
@@ -26,6 +33,7 @@
     color: var(--inv-text);
     overflow: hidden; /* For the footer bar */
     font-family: 'Outfit', sans-serif !important;
+    box-sizing: border-box;
 }
 
 .invoice-a4-container * {
@@ -327,12 +335,346 @@
     border-top: 6px solid var(--inv-orange);
 }
 
-/* Control actions container */
-.invoice-actions {
-    max-width: 210mm;
-    margin: 2rem auto 1.5rem auto;
+/* HelloIT Custom Layout Mode - Premium & Polished */
+.helloit-mode {
+    --hit-navy: #0b1a2e;
+    --hit-navy-deep: #06111f;
+    --hit-gold: #e2a84b;
+    --hit-gold-light: #f6cf7d;
+    --hit-border: #e2e8f0;
+    --hit-text: #1e293b;
+    --hit-text-light: #64748b;
+    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.helloit-mode, .helloit-mode * {
+    font-family: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+.helloit-mode .hit-top-bar {
+    background: linear-gradient(135deg, #0b1a2e 0%, #102642 100%);
+    color: #fff;
+    padding: 34px 50px 28px 50px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #e2a84b;
+    box-shadow: 0 4px 15px rgba(11, 26, 46, 0.15);
+}
+
+.helloit-mode .hit-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.helloit-mode .hit-logo-icon {
+    width: 68px;
+    height: 50px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.helloit-mode .hit-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.helloit-mode .hit-brand-title {
+    font-size: 26pt;
+    font-weight: 800;
+    color: #e2a84b !important;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.helloit-mode .hit-brand-sub {
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #e2e8f0 !important;
+    letter-spacing: 1.8px;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.helloit-mode .hit-header-right-title {
+    font-size: 30pt;
+    font-weight: 900;
+    color: #e2a84b !important;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.helloit-mode .hit-info-section {
+    padding: 35px 50px 22px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.helloit-mode .hit-inv-to-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #e2a84b;
+    padding: 16px 22px;
+    border-radius: 8px;
+    max-width: 380px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.helloit-mode .hit-inv-to-label {
+    font-size: 9.5pt;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #e2a84b !important;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.helloit-mode .hit-cust-name {
+    font-size: 15pt;
+    font-weight: 800;
+    color: #0b1a2e !important;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.helloit-mode .hit-cust-address {
+    font-size: 9.5pt;
+    color: #475569 !important;
+    line-height: 1.5;
+}
+
+.helloit-mode .hit-info-right {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-right: 4px solid #0b1a2e;
+    padding: 16px 24px;
+    border-radius: 8px;
+    text-align: right;
+    min-width: 250px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.helloit-mode .hit-total-due-label {
+    font-size: 9pt;
+    font-weight: 800;
+    color: #64748b !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.helloit-mode .hit-total-due-val {
+    font-size: 22pt;
+    font-weight: 900;
+    color: #0b1a2e !important;
+    margin: 2px 0 6px 0;
+    letter-spacing: -0.5px;
+}
+
+.helloit-mode .hit-dash-divider {
+    width: 40px;
+    height: 3px;
+    background: #e2a84b;
+    margin-left: auto;
+    margin-bottom: 10px;
+    border-radius: 2px;
+}
+
+.helloit-mode .hit-date-block {
+    font-size: 10pt;
+    color: #334155 !important;
+    font-weight: 500;
+}
+
+.helloit-mode .hit-inv-num-block {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0b1a2e !important;
+    margin-top: 5px;
+    background: rgba(226, 168, 75, 0.15);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid rgba(226, 168, 75, 0.3);
+}
+
+.helloit-mode .hit-table-wrap {
+    padding: 12px 50px 200px 50px;
+}
+
+.helloit-mode .hit-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.helloit-mode .hit-table thead th {
+    background: #0b1a2e;
+    color: #ffffff !important;
+    font-size: 9pt;
+    font-weight: 800;
+    padding: 12px 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border: none;
+}
+
+.helloit-mode .hit-table tbody td {
+    padding: 14px 16px;
+    font-size: 9.5pt;
+    border-top: 1px solid #e2e8f0;
+    color: #1e293b !important;
+}
+
+.helloit-mode .hit-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.helloit-mode .hit-summary-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.helloit-mode .hit-summary-table td {
+    padding: 10px 16px;
+    font-size: 9.5pt;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155 !important;
+}
+
+.helloit-mode .hit-summary-total-row td {
+    font-size: 13pt !important;
+    font-weight: 900 !important;
+    padding: 12px 16px !important;
+    background: #0b1a2e !important;
+    color: #e2a84b !important;
+    border-bottom: none !important;
+}
+
+.helloit-mode .hit-payment-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.helloit-mode .hit-pay-label {
+    font-size: 10.5pt;
+    font-weight: 800;
+    color: #0b1a2e !important;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 6px;
+}
+
+.helloit-mode .hit-pay-row {
+    font-size: 9.5pt;
+    color: #334155 !important;
+    margin-bottom: 5px;
+}
+
+.helloit-mode .hit-pay-row strong {
+    color: #0b1a2e !important;
+    font-weight: 700;
+}
+
+.helloit-mode .hit-footer-curves {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 195px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.helloit-mode .hit-footer-content {
+    position: absolute;
+    bottom: 25px;
+    left: 50px;
+    right: 50px;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.helloit-mode .hit-footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.helloit-mode .hit-footer-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff !important;
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.helloit-mode .hit-footer-item span {
+    color: #ffffff !important;
+}
+
+.helloit-mode .hit-footer-icon-circle {
+    width: 28px;
+    height: 28px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.helloit-mode .hit-auto-gen-note {
+    font-size: 8pt;
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-style: italic;
+    text-align: right;
+    letter-spacing: 0.3px;
+    padding-bottom: 4px;
+}
+
+.helloit-mode .hit-footer-item i {
+    width: 26px;
+    height: 26px;
+    background: #ffffff;
+    color: #0e2038 !important;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+/* Control actions container */
+.invoice-actions {
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    justify-content: space-between;
+    box-sizing: border-box;
 }
 
 /* Reset Bootstrap overrides inside A4 */
@@ -385,11 +727,16 @@
     .invoice-a4-container {
         box-shadow: none !important;
         margin: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        min-height: 0 !important;
-        height: auto !important;
+        width: 210mm !important;
+        max-width: 210mm !important;
+        min-height: 297mm !important;
+        height: 297mm !important;
+        position: relative !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
         border: none !important;
+        overflow: hidden !important;
     }
     /* Reduce padding slightly in print to ensure everything fits even with browser margins */
     .invoice-header-shape {
@@ -401,5 +748,21 @@
     }
     .totals-section {
         padding-right: 30px !important;
+    }
+
+    /* Hello IT Print Adjustments */
+    .helloit-mode .hit-top-bar {
+        padding: 24px 35px 20px 35px !important;
+    }
+    .helloit-mode .hit-info-section {
+        padding: 20px 35px 15px 35px !important;
+    }
+    .helloit-mode .hit-table-wrap {
+        padding: 10px 35px 190px 35px !important;
+    }
+    .helloit-mode .hit-footer-content {
+        left: 35px !important;
+        right: 35px !important;
+        bottom: 20px !important;
     }
 }

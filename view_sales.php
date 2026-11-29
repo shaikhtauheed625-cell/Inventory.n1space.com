@@ -44,12 +44,12 @@ $totalFiltered = array_sum(array_column($sales, 'total_amount'));
 
 <div class="d-flex justify-content-between align-items-start mb-4 animate-fade-in flex-wrap gap-3">
     <div>
-        <h2 class="fw-bold mb-1"><i class="fas fa-history me-2 text-primary"></i>Sales History</h2>
-        <p class="text-muted small">Track your revenue and customer transactions.</p>
+        <h2 class="fw-bold mb-1"><i class="fas fa-file-invoice-dollar me-2 text-primary"></i>Invoices & Billing History</h2>
+        <p class="text-muted small">Manage invoices, payment statuses, and customer bills.</p>
     </div>
     <div class="d-flex gap-2">
         <a href="reports.php" class="btn btn-outline-info btn-sm rounded-pill px-3"><i class="fas fa-chart-bar me-1"></i> Reports</a>
-        <a href="add_sale.php" class="btn btn-primary text-nowrap"><i class="fas fa-plus me-1"></i> New Sale</a>
+        <a href="add_sale.php" class="btn btn-primary text-nowrap"><i class="fas fa-plus me-1"></i> New Invoice</a>
     </div>
 </div>
 
@@ -143,7 +143,14 @@ $totalFiltered = array_sum(array_column($sales, 'total_amount'));
                     $itemCount = array_sum(array_column($items, 'quantity'));
                 ?>
                 <tr>
-                    <td class="ps-4 text-muted small">#<?php echo str_pad($sale['id'], 5, '0', STR_PAD_LEFT); ?></td>
+                    <td class="ps-4 text-muted small">
+                        <div>#<?php echo str_pad($sale['id'], 5, '0', STR_PAD_LEFT); ?></div>
+                        <?php if (($sale['company'] ?? '') === 'Hello IT'): ?>
+                            <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25" style="font-size: 0.65rem;">Hello IT</span>
+                        <?php else: ?>
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.65rem;">N1 Solution</span>
+                        <?php endif; ?>
+                    </td>
                     <td>
                         <div class="fw-bold text-light"><?php echo htmlspecialchars($sale['customer_name']); ?></div>
                         <?php if ($sale['customer_phone']): ?>

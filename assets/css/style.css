@@ -56,6 +56,14 @@ body {
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--glass-border);
     padding: 0.75rem 0;
+    overflow: visible !important;
+}
+
+.navbar .dropdown-menu-end {
+    right: 0 !important;
+    left: auto !important;
+    transform: none !important;
+    min-width: 170px;
 }
 
 .navbar-brand {

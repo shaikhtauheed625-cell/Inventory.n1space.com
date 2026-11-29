@@ -1,4 +1,5 @@
 <?php
+require_once 'init.php';
 require_once 'db.php';
 include 'includes/header.php';
 
@@ -246,10 +247,10 @@ for ($i = 6; $i >= 0; $i--) {
             <h5 class="fw-bold mb-3">Quick Actions</h5>
             <div class="d-grid gap-2">
                 <?php if (hasPermission('can_view_sales')): ?>
-                <a href="add_sale.php" class="btn btn-primary text-start"><i class="fas fa-plus-circle me-2"></i> Register New Sale</a>
+                <a href="add_sale.php" class="btn btn-primary text-start"><i class="fas fa-file-invoice me-2"></i> Create New Bill / Sale</a>
                 <?php endif; ?>
                 <?php if (hasPermission('can_view_quotations')): ?>
-                <a href="add_quotation.php" class="btn btn-outline-info text-start"><i class="fas fa-file-invoice-dollar me-2"></i> Create Quotation</a>
+                <a href="add_quotation.php" class="btn btn-outline-info text-start"><i class="fas fa-file-contract me-2"></i> Create Quotation</a>
                 <?php endif; ?>
                 <?php if (hasPermission('can_manage_products')): ?>
                 <a href="add_product.php" class="btn btn-outline-light text-start"><i class="fas fa-box-open me-2"></i> Add Product</a>
@@ -258,7 +259,7 @@ for ($i = 6; $i >= 0; $i--) {
                 <a href="stock_in.php" class="btn btn-outline-light text-start"><i class="fas fa-truck me-2"></i> Restock Items</a>
                 <?php endif; ?>
                 <?php if (hasPermission('can_view_sales')): ?>
-                <a href="view_sales.php" class="btn btn-outline-light text-start"><i class="fas fa-file-invoice-dollar me-2"></i> View Sales</a>
+                <a href="view_sales.php" class="btn btn-outline-light text-start"><i class="fas fa-receipt me-2"></i> View All Bills & Invoices</a>
                 <?php endif; ?>
                 <?php if (hasPermission('can_view_reports')): ?>
                 <a href="reports.php" class="btn btn-outline-info text-start"><i class="fas fa-chart-bar me-2"></i> View Reports</a>

@@ -12,11 +12,17 @@ $error = '';
 // Handle Settings Update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_settings') {
     try {
+        $keys = [
+            'invoice_terms', 'quotation_terms', 'invoice_notes', 'quotation_notes',
+            'n1_name', 'n1_tagline', 'n1_display_name', 'n1_address', 'n1_phone', 'n1_email', 'n1_website', 'n1_bank_name', 'n1_ac_name', 'n1_ac_no', 'n1_ifsc',
+            'hello_name', 'hello_tagline', 'hello_display_name', 'hello_address', 'hello_phone', 'hello_email', 'hello_website', 'hello_bank_name', 'hello_ac_name', 'hello_ac_no', 'hello_ifsc'
+        ];
         $stmt = $pdo->prepare("REPLACE INTO settings (setting_key, setting_value) VALUES (?, ?)");
-        $stmt->execute(['invoice_terms', $_POST['invoice_terms'] ?? '']);
-        $stmt->execute(['quotation_terms', $_POST['quotation_terms'] ?? '']);
-        $stmt->execute(['invoice_notes', $_POST['invoice_notes'] ?? '']);
-        $stmt->execute(['quotation_notes', $_POST['quotation_notes'] ?? '']);
+        foreach ($keys as $k) {
+            if (isset($_POST[$k])) {
+                $stmt->execute([$k, $_POST[$k]]);
+            }
+        }
         $success = "Settings updated successfully.";
     } catch (Exception $e) {
         $error = "Failed to update settings: " . $e->getMessage();
@@ -115,6 +121,149 @@ include 'includes/header.php';
 <?php if ($error): ?>
     <div class="alert alert-danger bg-danger bg-opacity-10 border-danger border-opacity-25 text-danger"><?php echo $error; ?></div>
 <?php endif; ?>
+
+<div class="row">
+    <!-- Company Profiles Section -->
+    <div class="col-12 mb-4">
+        <div class="card p-4">
+            <h5 class="fw-bold mb-4 border-bottom pb-2 border-secondary border-opacity-25">
+                <i class="fas fa-building me-2 text-primary"></i>Company Invoice Profiles (N1 Solution & Hello IT)
+            </h5>
+            <form method="POST">
+                <input type="hidden" name="action" value="update_settings">
+                
+                <ul class="nav nav-pills mb-4 gap-2" id="companyTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active px-4" id="n1-tab" data-bs-toggle="pill" data-bs-target="#n1-profile" type="button" role="tab">
+                            <i class="fas fa-cube me-2"></i>N1 Solution
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link px-4 btn-outline-info" id="hello-tab" data-bs-toggle="pill" data-bs-target="#hello-profile" type="button" role="tab">
+                            <i class="fas fa-laptop-code me-2"></i>Hello IT
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- N1 Solution Profile -->
+                    <div class="tab-pane fade show active" id="n1-profile" role="tabpanel">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted small fw-bold">Company Header Name</label>
+                                <input type="text" name="n1_name" class="form-control" value="<?php echo htmlspecialchars($settings['n1_name'] ?? 'N1 SOLUTION'); ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted small fw-bold">Display Name (Bill From)</label>
+                                <input type="text" name="n1_display_name" class="form-control" value="<?php echo htmlspecialchars($settings['n1_display_name'] ?? 'N1 Solution'); ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted small fw-bold">Tagline</label>
+                                <input type="text" name="n1_tagline" class="form-control" value="<?php echo htmlspecialchars($settings['n1_tagline'] ?? 'Premium Inventory Solutions'); ?>">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold">Address</label>
+                                <textarea name="n1_address" class="form-control" rows="2"><?php echo htmlspecialchars($settings['n1_address'] ?? "Sandhurst Road, In front J.J. Hospital Gate No. 9\nMumbai, Maharashtra, Pincode 400003"); ?></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-bold">Phone</label>
+                                        <input type="text" name="n1_phone" class="form-control" value="<?php echo htmlspecialchars($settings['n1_phone'] ?? '+91 96162 73393'); ?>">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-bold">Email</label>
+                                        <input type="text" name="n1_email" class="form-control" value="<?php echo htmlspecialchars($settings['n1_email'] ?? 'support@n1shopping.com'); ?>">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label text-muted small fw-bold">Website</label>
+                                        <input type="text" name="n1_website" class="form-control" value="<?php echo htmlspecialchars($settings['n1_website'] ?? 'www.n1shopping.com'); ?>">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12"><h6 class="text-muted fw-bold mt-2">Bank Details (N1 Solution)</h6></div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">Bank Name</label>
+                                <input type="text" name="n1_bank_name" class="form-control" value="<?php echo htmlspecialchars($settings['n1_bank_name'] ?? 'HDFC Bank'); ?>">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">A/c Holder Name</label>
+                                <input type="text" name="n1_ac_name" class="form-control" value="<?php echo htmlspecialchars($settings['n1_ac_name'] ?? 'N1 Solution'); ?>">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">A/c Number</label>
+                                <input type="text" name="n1_ac_no" class="form-control" value="<?php echo htmlspecialchars($settings['n1_ac_no'] ?? '1234 5678 9012 34'); ?>">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">IFSC Code</label>
+                                <input type="text" name="n1_ifsc" class="form-control" value="<?php echo htmlspecialchars($settings['n1_ifsc'] ?? 'HDFC0001234'); ?>">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hello IT Profile -->
+                    <div class="tab-pane fade" id="hello-profile" role="tabpanel">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted small fw-bold">Company Header Name</label>
+                                <input type="text" name="hello_name" class="form-control" value="<?php echo htmlspecialchars($settings['hello_name'] ?? 'HELLO IT'); ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted small fw-bold">Display Name (Bill From)</label>
+                                <input type="text" name="hello_display_name" class="form-control" value="<?php echo htmlspecialchars($settings['hello_display_name'] ?? 'Hello IT'); ?>">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted small fw-bold">Tagline</label>
+                                <input type="text" name="hello_tagline" class="form-control" value="<?php echo htmlspecialchars($settings['hello_tagline'] ?? 'IT Infrastructure & Tech Solutions'); ?>">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted small fw-bold">Address</label>
+                                <textarea name="hello_address" class="form-control" rows="2"><?php echo htmlspecialchars($settings['hello_address'] ?? "Sandhurst Road, In front J.J. Hospital Gate No. 9\nMumbai, Maharashtra, Pincode 400003"); ?></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row g-2">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-bold">Phone</label>
+                                        <input type="text" name="hello_phone" class="form-control" value="<?php echo htmlspecialchars($settings['hello_phone'] ?? '+91 96162 73393'); ?>">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-bold">Email</label>
+                                        <input type="text" name="hello_email" class="form-control" value="<?php echo htmlspecialchars($settings['hello_email'] ?? 'support@helloit.com'); ?>">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label text-muted small fw-bold">Website</label>
+                                        <input type="text" name="hello_website" class="form-control" value="<?php echo htmlspecialchars($settings['hello_website'] ?? 'www.helloit.com'); ?>">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12"><h6 class="text-muted fw-bold mt-2">Bank Details (Hello IT)</h6></div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">Bank Name</label>
+                                <input type="text" name="hello_bank_name" class="form-control" value="<?php echo htmlspecialchars($settings['hello_bank_name'] ?? 'HDFC Bank'); ?>">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">A/c Holder Name</label>
+                                <input type="text" name="hello_ac_name" class="form-control" value="<?php echo htmlspecialchars($settings['hello_ac_name'] ?? 'Hello IT'); ?>">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">A/c Number</label>
+                                <input type="text" name="hello_ac_no" class="form-control" value="<?php echo htmlspecialchars($settings['hello_ac_no'] ?? '1234 5678 9012 34'); ?>">
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted small fw-bold">IFSC Code</label>
+                                <input type="text" name="hello_ifsc" class="form-control" value="<?php echo htmlspecialchars($settings['hello_ifsc'] ?? 'HDFC0001234'); ?>">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary px-4"><i class="fas fa-save me-2"></i>Save Company Profiles</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
 <div class="row">
     <div class="col-md-6 mb-4">

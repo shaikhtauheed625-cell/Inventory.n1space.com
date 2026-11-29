@@ -28,14 +28,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Create Quotation (type = 'Quotation')
-        $sStmt = $pdo->prepare("INSERT INTO sales (customer_name, customer_phone, total_amount, payment_status, payment_method, due_date, type) VALUES (?, ?, ?, ?, ?, ?, 'Quotation')");
+        $company = !empty($_POST['company']) ? trim($_POST['company']) : 'N1 Solution';
+        $customerAddress = trim($_POST['customer_address'] ?? '');
+        $sStmt = $pdo->prepare("INSERT INTO sales (customer_name, customer_phone, customer_address, total_amount, payment_status, payment_method, due_date, type, company) VALUES (?, ?, ?, ?, ?, ?, ?, 'Quotation', ?)");
         $sStmt->execute([
             $_POST['customer_name'], 
             $_POST['customer_phone'] ?? '', 
+            $customerAddress,
             $totalAmount,
             'Pending', // Quotes are always pending payment technically
             $_POST['payment_method'] ?? 'Cash',
-            $_POST['due_date'] ?: date('Y-m-d')
+            $_POST['due_date'] ?: date('Y-m-d'),
+            $company
         ]);
         $quoteId = $pdo->lastInsertId();
 
@@ -103,13 +107,24 @@ include 'includes/header.php';
 
             <form method="POST">
                 <div class="row mb-4">
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label class="form-label text-muted small uppercase fw-bold">Customer Name</label>
                         <input type="text" name="customer_name" class="form-control" required placeholder="Enter customer name">
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <label class="form-label text-muted small uppercase fw-bold">Phone Number (WhatsApp)</label>
                         <input type="text" name="customer_phone" class="form-control" placeholder="e.g. 9876543210">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label text-muted small uppercase fw-bold"><i class="fas fa-building text-info me-1"></i> Quotation Company</label>
+                        <select name="company" class="form-select border-info border-opacity-50">
+                            <option value="N1 Solution">N1 Solution</option>
+                            <option value="Hello IT">Hello IT</option>
+                        </select>
+                    </div>
+                    <div class="col-md-12 mt-3">
+                        <label class="form-label text-muted small uppercase fw-bold">Customer Address (Optional - will be shown on Quotation)</label>
+                        <textarea name="customer_address" class="form-control" rows="2" placeholder="e.g. PLOT NO D-7/5, SYSELEC HOUSE, Wagle Estate, Thane..."></textarea>
                     </div>
                 </div>
 

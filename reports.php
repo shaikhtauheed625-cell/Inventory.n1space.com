@@ -1,6 +1,6 @@
 <?php
+require_once 'init.php';
 require_once 'db.php';
-session_start();
 
 if (!hasPermission('can_view_reports')) {
     die("Access Denied: You do not have permission to view reports.");
