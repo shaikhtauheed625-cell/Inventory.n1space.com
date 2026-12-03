@@ -85,10 +85,10 @@ $companies = [
         'phone' => $settings['hello_phone'] ?? '+919399285780',
         'email' => $settings['hello_email'] ?? 'support@helloit.com',
         'website' => $settings['hello_website'] ?? '',
-        'bank_name' => $settings['hello_bank_name'] ?? 'State Bank Of India',
+        'bank_name' => $settings['hello_bank_name'] ?? 'IndusInd Bank',
         'ac_name' => $settings['hello_ac_name'] ?? 'Hello IT',
-        'ac_no' => $settings['hello_ac_no'] ?? '42145829178',
-        'ifsc' => $settings['hello_ifsc'] ?? 'SBIN0005348',
+        'ac_no' => $settings['hello_ac_no'] ?? '100124333272',
+        'ifsc' => $settings['hello_ifsc'] ?? 'INDB0000001',
         'inv_number' => $formattedHelloItInvoiceNum,
     ]
 ];
@@ -121,6 +121,21 @@ include 'includes/header.php';
                 <i class="fas fa-laptop-code me-1"></i> Hello IT
             </a>
         </div>
+
+        <?php if ($selectedCompany === 'Hello IT'): ?>
+        <!-- Bank Account Switcher -->
+        <div class="d-flex align-items-center bg-dark p-1 rounded-pill border border-secondary border-opacity-50 shadow-sm px-3 gap-2">
+            <span class="text-muted small fw-bold text-uppercase" style="font-size: 11px;"><i class="fas fa-university me-1 text-warning"></i>Bank:</span>
+            <select id="bankSwitcher" class="form-select form-select-sm bg-dark text-white border-0 py-0 ps-1 pe-4" style="font-size: 12px; width: auto; box-shadow: none;">
+                <option value="default" data-bank="<?php echo htmlspecialchars($comp['bank_name']); ?>" data-ac="<?php echo htmlspecialchars($comp['ac_no']); ?>" data-ifsc="<?php echo htmlspecialchars($comp['ifsc']); ?>">
+                    <?php echo htmlspecialchars($comp['bank_name']); ?> (Default)
+                </option>
+                <option value="indusind" data-bank="IndusInd Bank" data-ac="100124333272" data-ifsc="INDB0000001">IndusInd Bank (100124333272)</option>
+                <option value="sbi" data-bank="State Bank Of India" data-ac="42145829178" data-ifsc="SBIN0005348">State Bank Of India (42145829178)</option>
+                <option value="hdfc" data-bank="HDFC Bank" data-ac="1234 5678 9012 34" data-ifsc="HDFC0001234">HDFC Bank</option>
+            </select>
+        </div>
+        <?php endif; ?>
 
         <div class="d-flex gap-3">
             <?php if (!empty($sale['customer_phone'])):
@@ -167,7 +182,7 @@ include 'includes/header.php';
 
     <?php if ($selectedCompany === 'Hello IT'): ?>
         <!-- ════════════════ HELLO IT TEMPLATE (EXACT DESIGN MATCH) ════════════════ -->
-        <div class="invoice-a4-container helloit-mode" style="background: #ffffff; min-height: 297mm; position: relative;">
+        <div class="invoice-a4-container helloit-mode" style="background: #ffffff; position: relative;">
 
             <!-- Header Dark Blue Top Bar -->
             <div class="hit-top-bar">
@@ -252,11 +267,11 @@ include 'includes/header.php';
                     <div class="hit-payment-box" style="flex: 1; max-width: 55%;">
                         <div class="hit-pay-label">Payment Method :</div>
                         <div class="hit-pay-row"><strong>Bank Name :</strong>
-                            <?php echo htmlspecialchars($comp['bank_name']); ?></div>
+                            <span id="inv-bank-name" contenteditable="true" title="Click to edit"><?php echo htmlspecialchars($comp['bank_name']); ?></span></div>
                         <div class="hit-pay-row"><strong>Bank Account :</strong>
-                            <?php echo htmlspecialchars($comp['ac_no']); ?></div>
-                        <div class="hit-pay-row"><strong>IFSC Code :</strong> <?php echo htmlspecialchars($comp['ifsc']); ?>
-                        </div>
+                            <span id="inv-bank-ac" contenteditable="true" title="Click to edit"><?php echo htmlspecialchars($comp['ac_no']); ?></span></div>
+                        <div class="hit-pay-row"><strong>IFSC Code :</strong>
+                            <span id="inv-bank-ifsc" contenteditable="true" title="Click to edit"><?php echo htmlspecialchars($comp['ifsc']); ?></span></div>
                     </div>
 
                     <!-- Sub-total and Total Box -->
@@ -507,5 +522,18 @@ include 'includes/header.php';
         </div>
     <?php endif; ?>
 </div>
+
+<?php if ($selectedCompany === 'Hello IT'): ?>
+<script>
+document.getElementById('bankSwitcher')?.addEventListener('change', function() {
+    const opt = this.options[this.selectedIndex];
+    if (opt) {
+        document.getElementById('inv-bank-name').textContent = opt.dataset.bank || '';
+        document.getElementById('inv-bank-ac').textContent = opt.dataset.ac || '';
+        document.getElementById('inv-bank-ifsc').textContent = opt.dataset.ifsc || '';
+    }
+});
+</script>
+<?php endif; ?>
 
 <?php include 'includes/footer.php'; ?>

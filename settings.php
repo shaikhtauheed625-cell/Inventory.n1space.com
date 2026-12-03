@@ -239,7 +239,7 @@ include 'includes/header.php';
                             <div class="col-12"><h6 class="text-muted fw-bold mt-2">Bank Details (Hello IT)</h6></div>
                             <div class="col-md-3">
                                 <label class="form-label text-muted small fw-bold">Bank Name</label>
-                                <input type="text" name="hello_bank_name" class="form-control" value="<?php echo htmlspecialchars($settings['hello_bank_name'] ?? 'HDFC Bank'); ?>">
+                                <input type="text" name="hello_bank_name" class="form-control" value="<?php echo htmlspecialchars($settings['hello_bank_name'] ?? 'IndusInd Bank'); ?>">
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label text-muted small fw-bold">A/c Holder Name</label>
@@ -247,11 +247,11 @@ include 'includes/header.php';
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label text-muted small fw-bold">A/c Number</label>
-                                <input type="text" name="hello_ac_no" class="form-control" value="<?php echo htmlspecialchars($settings['hello_ac_no'] ?? '1234 5678 9012 34'); ?>">
+                                <input type="text" name="hello_ac_no" class="form-control" value="<?php echo htmlspecialchars($settings['hello_ac_no'] ?? '100124333272'); ?>">
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label text-muted small fw-bold">IFSC Code</label>
-                                <input type="text" name="hello_ifsc" class="form-control" value="<?php echo htmlspecialchars($settings['hello_ifsc'] ?? 'HDFC0001234'); ?>">
+                                <input type="text" name="hello_ifsc" class="form-control" value="<?php echo htmlspecialchars($settings['hello_ifsc'] ?? 'INDB0000001'); ?>">
                             </div>
                         </div>
                     </div>

@@ -702,9 +702,12 @@
     }
     html, body {
         width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
         background: white !important;
         padding: 0 !important;
         margin: 0 !important;
+        overflow: visible !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
     }
@@ -720,17 +723,19 @@
         display: none !important;
     }
     .invoice-page-body {
+        display: block !important;
         background-color: transparent !important;
         padding: 0 !important;
         margin: 0 !important;
+        width: 100% !important;
     }
     .invoice-a4-container {
         box-shadow: none !important;
-        margin: 0 !important;
-        width: 210mm !important;
+        margin: 0 auto !important;
+        width: 100% !important;
         max-width: 210mm !important;
-        min-height: 297mm !important;
-        height: 297mm !important;
+        min-height: 295mm !important;
+        height: auto !important;
         position: relative !important;
         page-break-after: avoid !important;
         page-break-inside: avoid !important;
@@ -738,13 +743,18 @@
         border: none !important;
         overflow: hidden !important;
     }
-    /* Reduce padding slightly in print to ensure everything fits even with browser margins */
+    /* Reduce padding slightly in print to ensure everything fits on 1 page even with multiple lines */
     .invoice-header-shape {
-        padding: 30px !important;
+        padding: 25px 30px !important;
     }
-    .address-section, .table-section, .footer-sections {
-        padding-left: 30px !important;
-        padding-right: 30px !important;
+    .address-section {
+        padding: 18px 30px 8px 30px !important;
+    }
+    .table-section {
+        padding: 12px 30px !important;
+    }
+    .footer-sections {
+        padding: 20px 30px 70px 30px !important;
     }
     .totals-section {
         padding-right: 30px !important;
@@ -752,17 +762,23 @@
 
     /* Hello IT Print Adjustments */
     .helloit-mode .hit-top-bar {
-        padding: 24px 35px 20px 35px !important;
+        padding: 20px 35px 16px 35px !important;
     }
     .helloit-mode .hit-info-section {
-        padding: 20px 35px 15px 35px !important;
+        padding: 16px 35px 12px 35px !important;
     }
     .helloit-mode .hit-table-wrap {
-        padding: 10px 35px 190px 35px !important;
+        padding: 8px 35px 165px 35px !important;
+    }
+    .helloit-mode .hit-table tbody td {
+        padding: 10px 14px !important;
+    }
+    .helloit-mode .hit-footer-curves {
+        height: 155px !important;
     }
     .helloit-mode .hit-footer-content {
         left: 35px !important;
         right: 35px !important;
-        bottom: 20px !important;
+        bottom: 18px !important;
     }
 }
