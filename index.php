@@ -41,19 +41,37 @@ if (hasPermission('can_view_sales')) {
 // To-Dos
 $todos = $pdo->query("SELECT * FROM todos WHERE status = 'Pending' ORDER BY sort_order ASC, due_date ASC LIMIT 4")->fetchAll();
 
-// Chart Data: Last 7 Days Sales + Earnings
-$chartLabels = [];
-$chartData = [];
-$chartEarnings = [];
+// Chart Data: Last 30 Days Sales + Earnings (grouped in single query)
+$salesByDate = [];
+$cStmt = $pdo->query("SELECT DATE(sale_date) as sdate, SUM(total_amount) as rev, SUM(total_earnings) as earn 
+                      FROM sales 
+                      WHERE type='Sale' AND sale_date >= DATE_SUB(CURDATE(), INTERVAL 29 DAY) 
+                      GROUP BY DATE(sale_date)");
+while ($row = $cStmt->fetch()) {
+    $salesByDate[$row['sdate']] = [
+        'rev' => (float)$row['rev'],
+        'earn' => (float)$row['earn']
+    ];
+}
+
+$chartLabels7 = [];
+$chartData7 = [];
+$chartEarnings7 = [];
 for ($i = 6; $i >= 0; $i--) {
     $date = date('Y-m-d', strtotime("-$i days"));
-    $label = date('D', strtotime($date));
-    $amount = $pdo->query("SELECT SUM(total_amount) FROM sales WHERE DATE(sale_date) = '$date' AND type='Sale'")->fetchColumn() ?: 0;
-    $earn   = $pdo->query("SELECT SUM(total_earnings) FROM sales WHERE DATE(sale_date) = '$date' AND type='Sale'")->fetchColumn() ?: 0;
-    
-    $chartLabels[] = $label;
-    $chartData[] = (float)$amount;
-    $chartEarnings[] = (float)$earn;
+    $chartLabels7[] = date('D', strtotime($date));
+    $chartData7[] = $salesByDate[$date]['rev'] ?? 0;
+    $chartEarnings7[] = $salesByDate[$date]['earn'] ?? 0;
+}
+
+$chartLabels30 = [];
+$chartData30 = [];
+$chartEarnings30 = [];
+for ($i = 29; $i >= 0; $i--) {
+    $date = date('Y-m-d', strtotime("-$i days"));
+    $chartLabels30[] = date('d M', strtotime($date));
+    $chartData30[] = $salesByDate[$date]['rev'] ?? 0;
+    $chartEarnings30[] = $salesByDate[$date]['earn'] ?? 0;
 }
 ?>
 
@@ -194,9 +212,9 @@ for ($i = 6; $i >= 0; $i--) {
         <div class="card p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h4 class="mb-0 fw-bold">Sales Analytics</h4>
-                <select class="form-select form-select-sm w-auto bg-dark border-secondary">
-                    <option>Last 7 Days</option>
-                    <option>Last 30 Days</option>
+                <select id="analyticsRange" class="form-select form-select-sm w-auto bg-dark border-secondary text-light">
+                    <option value="7" selected>Last 7 Days</option>
+                    <option value="30">Last 30 Days</option>
                 </select>
             </div>
             <div style="height: 300px; position: relative;">
@@ -339,15 +357,28 @@ for ($i = 6; $i >= 0; $i--) {
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+const chartPresets = {
+    '7': {
+        labels: <?php echo json_encode($chartLabels7); ?>,
+        revenue: <?php echo json_encode($chartData7); ?>,
+        earnings: <?php echo json_encode($chartEarnings7); ?>
+    },
+    '30': {
+        labels: <?php echo json_encode($chartLabels30); ?>,
+        revenue: <?php echo json_encode($chartData30); ?>,
+        earnings: <?php echo json_encode($chartEarnings30); ?>
+    }
+};
+
 const ctx = document.getElementById('salesChart').getContext('2d');
 const salesChart = new Chart(ctx, {
     type: 'line',
     data: {
-        labels: <?php echo json_encode($chartLabels); ?>,
+        labels: chartPresets['7'].labels,
         datasets: [
         {
             label: 'Revenue',
-            data: <?php echo json_encode($chartData); ?>,
+            data: chartPresets['7'].revenue,
             borderColor: '#00d2ff',
             backgroundColor: 'rgba(0, 210, 255, 0.08)',
             fill: true,
@@ -358,7 +389,7 @@ const salesChart = new Chart(ctx, {
         },
         {
             label: 'Earnings',
-            data: <?php echo json_encode($chartEarnings); ?>,
+            data: chartPresets['7'].earnings,
             borderColor: '#10b981',
             backgroundColor: 'rgba(16, 185, 129, 0.06)',
             fill: true,
@@ -404,6 +435,14 @@ const salesChart = new Chart(ctx, {
             }
         }
     }
+});
+
+document.getElementById('analyticsRange')?.addEventListener('change', function() {
+    const preset = chartPresets[this.value] || chartPresets['7'];
+    salesChart.data.labels = preset.labels;
+    salesChart.data.datasets[0].data = preset.revenue;
+    salesChart.data.datasets[1].data = preset.earnings;
+    salesChart.update();
 });
 </script>
 

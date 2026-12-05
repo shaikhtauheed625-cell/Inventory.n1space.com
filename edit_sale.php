@@ -99,11 +99,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // 4. Update sales record
         $company = !empty($_POST['company']) ? trim($_POST['company']) : 'N1 Solution';
         $customerAddress = trim($_POST['customer_address'] ?? '');
+        $workLocation = trim($_POST['work_location'] ?? '');
 
         $uSaleStmt = $pdo->prepare("UPDATE sales SET 
             customer_name = ?, 
             customer_phone = ?, 
             customer_address = ?, 
+            work_location = ?, 
             total_amount = ?, 
             payment_status = ?, 
             payment_method = ?, 
@@ -116,6 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             trim($_POST['customer_name']),
             trim($_POST['customer_phone'] ?? ''),
             $customerAddress,
+            $workLocation,
             $grandTotal,
             $_POST['payment_status'] ?? 'Paid',
             $_POST['payment_method'] ?? 'Cash',
@@ -170,6 +173,10 @@ include 'includes/header.php';
                             <option value="N1 Solution" <?php echo ($sale['company'] ?? '') === 'N1 Solution' ? 'selected' : ''; ?>>N1 Solution</option>
                             <option value="Hello IT" <?php echo ($sale['company'] ?? '') === 'Hello IT' ? 'selected' : ''; ?>>Hello IT</option>
                         </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label text-muted small uppercase fw-bold"><i class="fas fa-map-marker-alt text-warning me-1"></i> Work Location</label>
+                        <input type="text" name="work_location" class="form-control" placeholder="e.g. Kurnool" value="<?php echo htmlspecialchars($sale['work_location'] ?? ''); ?>">
                     </div>
                     <div class="col-md-12 mt-3">
                         <label class="form-label text-muted small uppercase fw-bold">Customer Address (Optional - will be shown on Invoice)</label>

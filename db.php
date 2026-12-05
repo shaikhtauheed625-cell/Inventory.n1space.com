@@ -44,6 +44,9 @@ try {
              if (!in_array('customer_address', $salesCols)) {
                  $pdo->exec("ALTER TABLE sales ADD COLUMN customer_address TEXT DEFAULT NULL");
              }
+             if (!in_array('work_location', $salesCols)) {
+                 $pdo->exec("ALTER TABLE sales ADD COLUMN work_location VARCHAR(255) DEFAULT NULL");
+             }
 
              // 2. Check & Add missing columns to users table
              $usersCols = $pdo->query("SHOW COLUMNS FROM users")->fetchAll(PDO::FETCH_COLUMN);

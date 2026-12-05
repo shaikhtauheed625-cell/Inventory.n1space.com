@@ -154,7 +154,10 @@ $totalFiltered = array_sum(array_column($sales, 'total_amount'));
                     <td>
                         <div class="fw-bold text-light"><?php echo htmlspecialchars($sale['customer_name']); ?></div>
                         <?php if ($sale['customer_phone']): ?>
-                        <small class="text-muted"><i class="fas fa-phone-alt me-1" style="font-size:0.6rem"></i><?php echo htmlspecialchars($sale['customer_phone']); ?></small>
+                        <small class="text-muted d-block"><i class="fas fa-phone-alt me-1" style="font-size:0.6rem"></i><?php echo htmlspecialchars($sale['customer_phone']); ?></small>
+                        <?php endif; ?>
+                        <?php if (!empty($sale['work_location'])): ?>
+                        <small class="text-warning d-block"><i class="fas fa-map-marker-alt me-1" style="font-size:0.65rem"></i><?php echo htmlspecialchars($sale['work_location']); ?></small>
                         <?php endif; ?>
                     </td>
                     <td class="small text-muted"><?php echo date('M d, Y H:i', strtotime($sale['sale_date'])); ?></td>

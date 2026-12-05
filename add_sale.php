@@ -58,11 +58,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Create Sale
         $company = !empty($_POST['company']) ? trim($_POST['company']) : 'N1 Solution';
         $customerAddress = trim($_POST['customer_address'] ?? '');
-        $sStmt = $pdo->prepare("INSERT INTO sales (customer_name, customer_phone, customer_address, total_amount, total_earnings, payment_status, payment_method, due_date, gst_rate, type, company) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Sale', ?)");
+        $workLocation = trim($_POST['work_location'] ?? '');
+        $sStmt = $pdo->prepare("INSERT INTO sales (customer_name, customer_phone, customer_address, work_location, total_amount, total_earnings, payment_status, payment_method, due_date, gst_rate, type, company) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Sale', ?)");
         $sStmt->execute([
             $_POST['customer_name'], 
             $_POST['customer_phone'] ?? '', 
             $customerAddress,
+            $workLocation,
             $grandTotal,
             $_POST['total_earnings'] ?? 0,
             $_POST['payment_status'] ?? 'Paid', 
@@ -162,6 +164,10 @@ include 'includes/header.php';
                             <option value="N1 Solution">N1 Solution</option>
                             <option value="Hello IT">Hello IT</option>
                         </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label text-muted small uppercase fw-bold"><i class="fas fa-map-marker-alt text-warning me-1"></i> Work Location</label>
+                        <input type="text" name="work_location" class="form-control" placeholder="e.g. Kurnool">
                     </div>
                     <div class="col-md-12 mt-3">
                         <label class="form-label text-muted small uppercase fw-bold">Customer Address (Optional - will be shown on Invoice)</label>
