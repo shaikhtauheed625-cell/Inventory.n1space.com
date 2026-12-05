@@ -123,18 +123,26 @@ include 'includes/header.php';
         </div>
 
         <?php if ($selectedCompany === 'Hello IT'): ?>
-        <!-- Bank Account Switcher -->
-        <div class="d-flex align-items-center bg-dark p-1 rounded-pill border border-secondary border-opacity-50 shadow-sm px-3 gap-2">
-            <span class="text-muted small fw-bold text-uppercase" style="font-size: 11px;"><i class="fas fa-university me-1 text-warning"></i>Bank:</span>
-            <select id="bankSwitcher" class="form-select form-select-sm bg-dark text-white border-0 py-0 ps-1 pe-4" style="font-size: 12px; width: auto; box-shadow: none;">
-                <option value="default" data-bank="<?php echo htmlspecialchars($comp['bank_name']); ?>" data-ac="<?php echo htmlspecialchars($comp['ac_no']); ?>" data-ifsc="<?php echo htmlspecialchars($comp['ifsc']); ?>">
-                    <?php echo htmlspecialchars($comp['bank_name']); ?> (Default)
-                </option>
-                <option value="indusind" data-bank="IndusInd Bank" data-ac="100124333272" data-ifsc="INDB0000001">IndusInd Bank (100124333272)</option>
-                <option value="sbi" data-bank="State Bank Of India" data-ac="42145829178" data-ifsc="SBIN0005348">State Bank Of India (42145829178)</option>
-                <option value="hdfc" data-bank="HDFC Bank" data-ac="1234 5678 9012 34" data-ifsc="HDFC0001234">HDFC Bank</option>
-            </select>
-        </div>
+            <!-- Bank Account Switcher -->
+            <div
+                class="d-flex align-items-center bg-dark p-1 rounded-pill border border-secondary border-opacity-50 shadow-sm px-3 gap-2">
+                <span class="text-muted small fw-bold text-uppercase" style="font-size: 11px;"><i
+                        class="fas fa-university me-1 text-warning"></i>Bank:</span>
+                <select id="bankSwitcher" class="form-select form-select-sm bg-dark text-white border-0 py-0 ps-1 pe-4"
+                    style="font-size: 12px; width: auto; box-shadow: none;">
+                    <option value="default" data-bank="<?php echo htmlspecialchars($comp['bank_name']); ?>"
+                        data-ac="<?php echo htmlspecialchars($comp['ac_no']); ?>"
+                        data-ifsc="<?php echo htmlspecialchars($comp['ifsc']); ?>">
+                        <?php echo htmlspecialchars($comp['bank_name']); ?> (Default)
+                    </option>
+                    <option value="indusind" data-bank="IndusInd Bank" data-ac="100124333272" data-ifsc="INDB0000001">
+                        IndusInd Bank (100124333272)</option>
+                    <option value="sbi" data-bank="State Bank Of India" data-ac="42145829178" data-ifsc="SBIN0005348">State
+                        Bank Of India (42145829178)</option>
+                    <option value="hdfc" data-bank="HDFC Bank" data-ac="1234 5678 9012 34" data-ifsc="HDFC0001234">HDFC Bank
+                    </option>
+                </select>
+            </div>
         <?php endif; ?>
 
         <div class="d-flex gap-3">
@@ -200,7 +208,8 @@ include 'includes/header.php';
                     </div>
                 </div>
                 <div>
-                    <span class="hit-header-right-title"><?php echo $sale['type'] === 'Quotation' ? 'QUOTATION' : 'INVOICE'; ?></span>
+                    <span
+                        class="hit-header-right-title"><?php echo $sale['type'] === 'Quotation' ? 'QUOTATION' : 'INVOICE'; ?></span>
                 </div>
             </div>
 
@@ -219,15 +228,13 @@ include 'includes/header.php';
                 </div>
 
                 <div class="hit-info-right">
-                    <div class="hit-total-due-label">TOTAL DUE</div>
-                    <div class="hit-total-due-val">₹<?php echo number_format($sale['total_amount']); ?></div>
-                    <div class="hit-dash-divider"></div>
+                    <div class="hit-total-due-label">INVOICE DETAILS</div>
+                    <div class="hit-dash-divider" style="margin-top: 6px;"></div>
+                    <div class="hit-inv-num-block" style="margin-top: 4px; margin-bottom: 6px;">
+                        <strong>Invoice No :</strong> <?php echo $formattedHelloItInvoiceNum; ?>
+                    </div>
                     <div class="hit-date-block">
                         <strong>Date :</strong> <?php echo date('d/m/Y', strtotime($sale['sale_date'])); ?>
-                    </div>
-                    <!-- Invoice Number at bottom of Date in requested format HI/26-27/number -->
-                    <div class="hit-inv-num-block">
-                        <strong>Invoice No :</strong> <?php echo $formattedHelloItInvoiceNum; ?>
                     </div>
                 </div>
             </div>
@@ -267,11 +274,17 @@ include 'includes/header.php';
                     <div class="hit-payment-box" style="flex: 1; max-width: 55%;">
                         <div class="hit-pay-label">Payment Method :</div>
                         <div class="hit-pay-row"><strong>Bank Name :</strong>
-                            <span id="inv-bank-name" contenteditable="true" title="Click to edit"><?php echo htmlspecialchars($comp['bank_name']); ?></span></div>
+                            <span id="inv-bank-name" contenteditable="true"
+                                title="Click to edit"><?php echo htmlspecialchars($comp['bank_name']); ?></span>
+                        </div>
                         <div class="hit-pay-row"><strong>Bank Account :</strong>
-                            <span id="inv-bank-ac" contenteditable="true" title="Click to edit"><?php echo htmlspecialchars($comp['ac_no']); ?></span></div>
+                            <span id="inv-bank-ac" contenteditable="true"
+                                title="Click to edit"><?php echo htmlspecialchars($comp['ac_no']); ?></span>
+                        </div>
                         <div class="hit-pay-row"><strong>IFSC Code :</strong>
-                            <span id="inv-bank-ifsc" contenteditable="true" title="Click to edit"><?php echo htmlspecialchars($comp['ifsc']); ?></span></div>
+                            <span id="inv-bank-ifsc" contenteditable="true"
+                                title="Click to edit"><?php echo htmlspecialchars($comp['ifsc']); ?></span>
+                        </div>
                     </div>
 
                     <!-- Sub-total and Total Box -->
@@ -291,7 +304,8 @@ include 'includes/header.php';
                                 <td style="text-align: right;">Tax
                                     (<?php echo rtrim(rtrim(number_format($gstRate, 2), '0'), '.'); ?>%) :</td>
                                 <td style="text-align: right; font-weight: 600;">
-                                    <?php echo $gstAmount > 0 ? '₹' . number_format($gstAmount, 2) : '-'; ?></td>
+                                    <?php echo $gstAmount > 0 ? '₹' . number_format($gstAmount, 2) : '-'; ?>
+                                </td>
                             </tr>
                             <tr class="hit-summary-total-row">
                                 <td style="text-align: right; font-weight: 800;">Total :</td>
@@ -492,9 +506,12 @@ include 'includes/header.php';
                     <?php else: ?>
                         <div class="footer-title">PAYMENT OPTIONS</div>
                         <div style="font-size: 9pt; margin-bottom: 12px; line-height: 1.6;">
-                            <div><strong>Payment Method:</strong> <?php echo htmlspecialchars($sale['payment_method'] ?? 'Cash'); ?></div>
+                            <div><strong>Payment Method:</strong>
+                                <?php echo htmlspecialchars($sale['payment_method'] ?? 'Cash'); ?></div>
                             <div style="color: #64748b; font-size: 8.5pt; margin-top: 3px;">
-                                Accepted: <span style="color: #0b1a2e; font-weight: 600;">Cash</span> | <span style="color: #0b1a2e; font-weight: 600;">UPI (GPay / PhonePe / Paytm)</span> | <span style="color: #0b1a2e; font-weight: 600;">Bank Transfer (NEFT/IMPS)</span>
+                                Accepted: <span style="color: #0b1a2e; font-weight: 600;">Cash</span> | <span
+                                    style="color: #0b1a2e; font-weight: 600;">UPI (GPay / PhonePe / Paytm)</span> | <span
+                                    style="color: #0b1a2e; font-weight: 600;">Bank Transfer (NEFT/IMPS)</span>
                             </div>
                         </div>
                         <div class="thank-you-title">THANK YOU!</div>
@@ -524,16 +541,16 @@ include 'includes/header.php';
 </div>
 
 <?php if ($selectedCompany === 'Hello IT'): ?>
-<script>
-document.getElementById('bankSwitcher')?.addEventListener('change', function() {
-    const opt = this.options[this.selectedIndex];
-    if (opt) {
-        document.getElementById('inv-bank-name').textContent = opt.dataset.bank || '';
-        document.getElementById('inv-bank-ac').textContent = opt.dataset.ac || '';
-        document.getElementById('inv-bank-ifsc').textContent = opt.dataset.ifsc || '';
-    }
-});
-</script>
+    <script>
+        document.getElementById('bankSwitcher')?.addEventListener('change', function () {
+            const opt = this.options[this.selectedIndex];
+            if (opt) {
+                document.getElementById('inv-bank-name').textContent = opt.dataset.bank || '';
+                document.getElementById('inv-bank-ac').textContent = opt.dataset.ac || '';
+                document.getElementById('inv-bank-ifsc').textContent = opt.dataset.ifsc || '';
+            }
+        });
+    </script>
 <?php endif; ?>
 
 <?php include 'includes/footer.php'; ?>
