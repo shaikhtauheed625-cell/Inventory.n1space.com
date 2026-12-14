@@ -13,7 +13,9 @@ $where = ["type = 'Sale'"];
 $params = [];
 
 if ($search) {
-    $where[] = "(customer_name LIKE ? OR customer_phone LIKE ?)";
+    $where[] = "(customer_name LIKE ? OR customer_phone LIKE ? OR work_location LIKE ? OR company LIKE ?)";
+    $params[] = "%$search%";
+    $params[] = "%$search%";
     $params[] = "%$search%";
     $params[] = "%$search%";
 }
