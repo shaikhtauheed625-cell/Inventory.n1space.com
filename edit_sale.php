@@ -100,6 +100,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $company = !empty($_POST['company']) ? trim($_POST['company']) : 'N1 Solution';
         $customerAddress = trim($_POST['customer_address'] ?? '');
         $workLocation = trim($_POST['work_location'] ?? '');
+        $newDate = !empty($_POST['due_date']) ? $_POST['due_date'] : date('Y-m-d');
+        $newSaleDateTime = $newDate . ' ' . date('H:i:s', strtotime($sale['sale_date']));
 
         $uSaleStmt = $pdo->prepare("UPDATE sales SET 
             customer_name = ?, 
@@ -109,6 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             total_amount = ?, 
             payment_status = ?, 
             payment_method = ?, 
+            sale_date = ?,
             due_date = ?, 
             gst_rate = ?, 
             company = ?
@@ -122,7 +125,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $grandTotal,
             $_POST['payment_status'] ?? 'Paid',
             $_POST['payment_method'] ?? 'Cash',
-            $_POST['due_date'] ?: date('Y-m-d'),
+            $newSaleDateTime,
+            $newDate,
             $gstRate,
             $company,
             $saleId
