@@ -98,7 +98,10 @@ include 'includes/header.php';
 ?>
 <script>
 document.title = <?php
-$pdfTitle = trim(($sale['work_location'] ?? '') . ' ' . str_replace('/', '-', $comp['inv_number']));
+$docWord = ($sale['type'] === 'Quotation') ? 'Quotation' : 'Invoice';
+$billDateStr = date('d-m-Y', strtotime($sale['sale_date']));
+$locStr = trim($sale['work_location'] ?? '');
+$pdfTitle = trim("$docWord to " . trim($sale['customer_name']) . " $billDateStr" . ($locStr !== '' ? " $locStr" : ''));
 echo json_encode($pdfTitle);
 ?>;
 </script>
