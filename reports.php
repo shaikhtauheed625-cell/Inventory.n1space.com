@@ -5,7 +5,6 @@ require_once 'db.php';
 if (!hasPermission('can_view_reports')) {
     die("Access Denied: You do not have permission to view reports.");
 }
-include 'includes/header.php';
 
 // Date range filter
 $rangeType = $_GET['range'] ?? 'month';
@@ -25,6 +24,35 @@ if ($rangeType === 'month') {
     $dateFrom = '2000-01-01';
     $dateTo   = date('Y-m-d');
 }
+
+// CSV Export (must run before any HTML output)
+if (isset($_GET['export'])) {
+    if (ob_get_level()) { ob_end_clean(); }
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="sales_report_' . date('Y-m-d') . '.csv"');
+    $out = fopen('php://output', 'w');
+    fputcsv($out, ['Sale ID', 'Company', 'Customer', 'Phone', 'Work Location', 'Date', 'Amount', 'Earnings', 'Status', 'Method']);
+    $stmtExp = $pdo->prepare("SELECT * FROM sales WHERE DATE(sale_date) BETWEEN ? AND ? AND type='Sale' ORDER BY sale_date DESC");
+    $stmtExp->execute([$dateFrom, $dateTo]);
+    while ($s = $stmtExp->fetch()) {
+        fputcsv($out, [
+            '#INV-' . str_pad($s['id'], 5, '0', STR_PAD_LEFT),
+            $s['company'] ?? 'N1 Solution',
+            $s['customer_name'],
+            $s['customer_phone'],
+            $s['work_location'] ?? '',
+            $s['sale_date'],
+            $s['total_amount'],
+            $s['total_earnings'],
+            $s['payment_status'],
+            $s['payment_method']
+        ]);
+    }
+    fclose($out);
+    exit;
+}
+
+include 'includes/header.php';
 
 // Summary Stats for selected range
 $rangeRevenue  = $pdo->query("SELECT SUM(total_amount) FROM sales WHERE DATE(sale_date) BETWEEN '$dateFrom' AND '$dateTo' AND type='Sale'")->fetchColumn() ?: 0;
@@ -73,19 +101,7 @@ $paymentMethods = $pdo->query("
 $paidTotal    = $pdo->query("SELECT SUM(total_amount) FROM sales WHERE payment_status='Paid' AND type='Sale'")->fetchColumn() ?: 0;
 $pendingTotal = $pdo->query("SELECT SUM(total_amount) FROM sales WHERE payment_status='Pending' AND type='Sale'")->fetchColumn() ?: 0;
 
-// CSV Export
-if (isset($_GET['export'])) {
-    header('Content-Type: text/csv');
-    header('Content-Disposition: attachment; filename="sales_report_' . date('Y-m-d') . '.csv"');
-    $out = fopen('php://output', 'w');
-    fputcsv($out, ['Sale ID','Customer','Phone','Date','Amount','Earnings','Status','Method']);
-    $allSales = $pdo->query("SELECT * FROM sales WHERE DATE(sale_date) BETWEEN '$dateFrom' AND '$dateTo' AND type='Sale' ORDER BY sale_date DESC")->fetchAll();
-    foreach ($allSales as $s) {
-        fputcsv($out, ['#INV-'.str_pad($s['id'],5,'0',STR_PAD_LEFT), $s['customer_name'], $s['customer_phone'], $s['sale_date'], $s['total_amount'], $s['total_earnings'], $s['payment_status'], $s['payment_method']]);
-    }
-    fclose($out);
-    exit;
-}
+// Pending dues count
 ?>
 
 <div class="d-flex justify-content-between align-items-start mb-4 animate-fade-in flex-wrap gap-3">
@@ -94,7 +110,7 @@ if (isset($_GET['export'])) {
         <p class="text-muted small">Deep insights into your business performance.</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
-        <a href="?range=all&export=1" class="btn btn-outline-success btn-sm rounded-pill px-4">
+        <a href="?range=<?php echo urlencode($rangeType); ?>&from=<?php echo urlencode($dateFrom); ?>&to=<?php echo urlencode($dateTo); ?>&export=1" class="btn btn-outline-success btn-sm rounded-pill px-4">
             <i class="fas fa-download me-1"></i> Export CSV
         </a>
     </div>
