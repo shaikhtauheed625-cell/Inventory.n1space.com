@@ -96,6 +96,12 @@ $companies = [
 $comp = $companies[$selectedCompany];
 include 'includes/header.php';
 ?>
+<script>
+document.title = <?php
+$pdfTitle = trim(($sale['work_location'] ?? '') . ' ' . str_replace('/', '-', $comp['inv_number']));
+echo json_encode($pdfTitle);
+?>;
+</script>
 
 <link rel="stylesheet" href="assets/css/invoice.css?v=<?php echo time(); ?>">
 
